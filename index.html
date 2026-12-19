@@ -19,7 +19,7 @@ main{max-width:1100px;margin:22px auto;padding:0 14px}.category-grid{display:gri
 .panel{margin-top:18px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #0f172a08}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h3{margin:0;font-size:21px}.hint{color:var(--muted);font-size:12px;margin-top:5px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tab{border:1px solid var(--line);background:#f8fafc;color:#334155;padding:9px 13px;border-radius:9px;font-weight:bold;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.5px}td.num{text-align:center;font-variant-numeric:tabular-nums}.score{font-weight:bold;color:#0f766e}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#eaf1ff;color:#1d4ed8;font-size:11px;font-weight:bold}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.5px}td.num{text-align:center;font-variant-numeric:tabular-nums}.score{font-weight:bold;color:#0f766e}.match-table{min-width:620px}.match-table th,.match-table td{text-align:center}.match-table td.player{text-align:left;font-weight:700;width:34%}.match-table td.result{font-size:16px;font-weight:800;color:#10243b;white-space:nowrap;background:#f8fafc}.match-table td.points{width:7%;color:#64748b}.official a{color:#fff;text-decoration:none}.official a:hover{text-decoration:underline}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#eaf1ff;color:#1d4ed8;font-size:11px;font-weight:bold}
 .notice{padding:14px;background:#fff8e6;border:1px solid #f4df9d;border-radius:10px;color:#76540b;font-size:13px;line-height:1.5}
 footer{max-width:1100px;margin:18px auto 35px;padding:0 14px;color:var(--muted);font-size:12px}.footbox{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;line-height:1.8}
 @media(max-width:760px){.category-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:13px}.official{min-width:0;flex:1 1 100%}}
@@ -32,8 +32,8 @@ footer{max-width:1100px;margin:18px auto 35px;padding:0 14px;color:var(--muted);
  <h1>AANAND HOSPITAL CUP</h1><h2>CHESS TOURNAMENT 2026</h2>
  <p class="sub">Under-9 &nbsp;|&nbsp; Under-12 &nbsp;|&nbsp; Under-15 &nbsp;|&nbsp; Open</p>
  <div class="officials">
-  <div class="official"><small>CHIEF ARBITER</small><strong>SNA Ayush Kumar Sharma</strong><br><small style="margin-top:6px">Phone: To be updated</small></div>
-  <div class="official"><small>TOURNAMENT SECRETARY</small><strong>MD Saif</strong><br><small style="margin-top:6px">Phone: To be updated</small></div>
+  <div class="official"><small>CHIEF ARBITER</small><strong>SNA Ayush Kumar Sharma</strong><br><small style="margin-top:6px">Phone: <a href="tel:+918409571524">8409571524</a></small></div>
+  <div class="official"><small>TOURNAMENT SECRETARY</small><strong>MD Saif</strong><br><small style="margin-top:6px">Phone: <a href="tel:+919431043629">+91 94310 43629</a></small></div>
  </div>
 </div></header>
 <main>
@@ -54,13 +54,13 @@ footer{max-width:1100px;margin:18px auto 35px;padding:0 14px;color:var(--muted);
   <div id="content"></div>
  </section>
 </main>
-<footer><div class="footbox"><b>AANAND HOSPITAL CUP 2026</b><br>Official tournament information page. Results and standings shown here are based on the screenshots supplied and can be updated as further rounds are completed.<br><b>Chief Arbiter:</b> SNA Ayush Kumar Sharma &nbsp; | &nbsp; <b>Secretary:</b> MD Saif</div></footer>
+<footer><div class="footbox"><b>AANAND HOSPITAL CUP 2026</b><br>Official tournament information page. Round results are displayed in the same player-versus-player layout as the Swiss-Perfect result sheets. Further rounds and standings can be updated as official data is supplied.<br><b>Chief Arbiter:</b> SNA Ayush Kumar Sharma &nbsp; | &nbsp; <b>Secretary:</b> MD Saif</div></footer>
 <script>
 const data={
 "U-9":{
 players:["Aadhavan Singh","Aadvik Gaurav","Aagam Kumar Singh","Aarohi","Aavya Srivastav","Aryan Kumar","Ashish Sharma","Ishan Raj","Mayra","Parth Choubey","Prem Sagar Soni","Prerna Kumari","Samriddhi Singh","Subh Kumar","Sumit Sharma","Swarit Siway","Varsha Kumari","Vishnu Rushan"],
-r1:[["Aadhavan Singh","Parth Choubey","1-0"],["Prem Sagar Soni","Aadvik Gaurav","0-1"],["Aagam Kumar Singh","Prerna Kumari","- / +"],["Samriddhi Singh","Aarohi","½-½"],["Aavya Srivastav","Subh Kumar","0-1"],["Sumit Sharma","Aryan Kumar","1-0"],["Ashish Sharma","Swarit Siway","1-0"],["Varsha Kumari","Ishan Raj","1-0"],["Mayra","Vishnu Rushan","0-1"]],
-r2:[["Subh Kumar","Aadhavan Singh","Pending"],["Aadvik Gaurav","Sumit Sharma","Pending"],["Vishnu Rushan","Ashish Sharma","Pending"],["Prerna Kumari","Varsha Kumari","Pending"],["Aarohi","Aagam Kumar Singh","Pending"],["Aryan Kumar","Samriddhi Singh","Pending"],["Parth Choubey","Aavya Srivastav","Pending"],["Ishan Raj","Prem Sagar Soni","Pending"],["Swarit Siway","Mayra","Pending"]],
+r1:[["Aadhavan Singh","Parth Choubey","1 : 0"],["Prem Sagar Soni","Aadvik Gaurav","0 : 1"],["Aagam Kumar Singh","Prerna Kumari","- : +"],["Samriddhi Singh","Aarohi","½ : ½"],["Aavya Srivastav","Subh Kumar","0 : 1"],["Sumit Sharma","Aryan Kumar","1 : 0"],["Ashish Sharma","Swarit Siway","1 : 0"],["Varsha Kumari","Ishan Raj","1 : 0"],["Mayra","Vishnu Rushan","0 : 1"]],
+r2:[["Subh Kumar","Aadhavan Singh","—","1","1"],["Aadvik Gaurav","Sumit Sharma","—","1","1"],["Vishnu Rushan","Ashish Sharma","—","1","1"],["Prerna Kumari","Varsha Kumari","—","1","1"],["Aarohi","Aagam Kumar Singh","—","0.5","0"],["Aryan Kumar","Samriddhi Singh","—","0","0.5"],["Parth Choubey","Aavya Srivastav","—","0","0"],["Ishan Raj","Prem Sagar Soni","—","0","0"],["Swarit Siway","Mayra","—","0","0"]],
 standings:[["1","Prerna Kumari","1"],["2","Aadhavan Singh","1"],["2","Aadvik Gaurav","1"],["2","Ashish Sharma","1"],["2","Subh Kumar","1"],["2","Sumit Sharma","1"],["2","Vishnu Rushan","1"],["8","Varsha Kumari","1"],["9","Aarohi","0.5"],["10","Samriddhi Singh","0.5"],["11","Aryan Kumar","0.5"],["12","Aagam Kumar Singh","0"],["12","Aavya Srivastav","0"],["12","Ishan Raj","0"],["12","Mayra","0"],["12","Parth Choubey","0"],["12","Prem Sagar Soni","0"],["12","Swarit Siway","0"]]
 },
 "U-12":{
@@ -70,21 +70,27 @@ r1:[],r2:[],standings:[]
 "U-15":{players:[],r1:[],r2:[],standings:[]},
 "OPEN":{
 players:["Ritik Kumar","Abhay Kumar","Aman Kumar","Ankit Singh","Asgar Hussain","Atul Raj Pandey","Gaurav Kumar","Jeet Kumar","Mannu Kumar","Mayur Kumar","Nishant Ranjan Singh","Rajeev Kumar Tiwari","Ranjay Singh","Raushan Raj","Shruti Prakash"],
-r1:[["Ritik Kumar","Jeet Kumar","1-0"],["Mannu Kumar","Abhay Kumar","0-1"],["Aman Kumar","Mayur Kumar","1-0"],["Nishant Ranjan Singh","Ankit Singh","1-0"],["Asgar Hussain","Rajeev Kumar Tiwari","Pending"],["Ranjay Singh","Atul Raj Pandey","Pending"],["Gaurav Kumar","Raushan Raj","Pending"],["Shruti Prakash","BYE","1-0"]],
+r1:[["Ritik Kumar","Jeet Kumar","1 : 0"],["Mannu Kumar","Abhay Kumar","0 : 1"],["Aman Kumar","Mayur Kumar","1 : 0"],["Nishant Ranjan Singh","Ankit Singh","1 : 0"],["Asgar Hussain","Rajeev Kumar Tiwari","—"],["Ranjay Singh","Atul Raj Pandey","—"],["Gaurav Kumar","Raushan Raj","—"],["Shruti Prakash","BYE","1 : 0"]],
 r2:[],standings:[]
 }
 };
 let category="U-9",view="players";
 const content=document.getElementById("content");
 function table(headers,rows){if(!rows.length)return '<div class="notice">इस कैटेगरी का डेटा अभी उपलब्ध नहीं है। राउंड/स्टैंडिंग की जानकारी मिलने पर यहाँ जोड़ी जाएगी।</div>';return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(i===0?'num':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function matchTable(matches){
+ if(!matches.length)return '<div class="notice">इस कैटेगरी का राउंड डेटा अभी उपलब्ध नहीं है।</div>';
+ return '<div class="table-wrap"><table class="match-table"><thead><tr><th>Board</th><th>Player 1</th><th>Total</th><th>Result</th><th>Total</th><th>Player 2</th></tr></thead><tbody>'+
+ matches.map((m,i)=>'<tr><td class="num">'+(i+1)+'</td><td class="player">'+m[0]+'</td><td class="points">['+(m[3]??'0')+']</td><td class="result">'+m[2]+'</td><td class="points">['+(m[4]??'0')+']</td><td class="player">'+m[1]+'</td></tr>').join('')+
+ '</tbody></table></div>';
+}
 function render(){
  const d=data[category];document.getElementById("catTitle").textContent=category==="OPEN"?"Open Category":category.replace("-","-")+" Category";
  document.getElementById("playerCount").textContent=d.players.length?d.players.length+" Players":"Data pending";
  document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat===category));
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  if(view==="players")content.innerHTML=table(["No.","Player Name"],d.players.map((n,i)=>[i+1,n]));
- if(view==="r1")content.innerHTML=table(["Board","White","Black","Result"],d.r1.map((r,i)=>[i+1,r[0],r[1],r[2]]));
- if(view==="r2")content.innerHTML=table(["Board","White","Black","Result"],d.r2.map((r,i)=>[i+1,r[0],r[1],r[2]]));
+ if(view==="r1")content.innerHTML=matchTable(d.r1);
+ if(view==="r2")content.innerHTML=matchTable(d.r2);
  if(view==="standings")content.innerHTML=table(["Rank","Player Name","Points"],d.standings);
  if(category==="U-15")content.innerHTML='<div class="notice">Under-15 player list and round data have not yet been supplied.</div>';
  if(category==="U-12"&&view!=="players")content.innerHTML='<div class="notice">U-12 round results and standings have not yet been supplied.</div>';
