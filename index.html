@@ -1,114 +1,99 @@
-
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anand Hospital Cup - Chess Tournament</title>
+<title>AANAND HOSPITAL CUP 2026 | Chess Tournament</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; color: #222; }
-  h1, h2, h3 { color: #1a252f; }
-  .arbiter-info { background: #f4f6f9; padding: 12px 16px; border-left: 4px solid #1a252f; margin-bottom: 24px; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0 24px 0; }
-  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-  th { background-color: #eef2f6; }
-  .category-section { margin-bottom: 32px; }
+:root{--navy:#10243b;--blue:#1d4ed8;--gold:#f5c451;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(125deg,#0b1d32,#173c61);color:white;padding:28px 16px 24px}
+.wrap{max-width:1100px;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;background:#174b3b;color:#b8f5d7;border:1px solid #2b8060;border-radius:30px;padding:6px 11px;font-size:11px;font-weight:bold;letter-spacing:.7px}
+h1{font-size:clamp(27px,5vw,44px);margin:17px 0 5px;letter-spacing:.5px}header h2{color:var(--gold);font-size:clamp(17px,3vw,24px);margin:0}
+.sub{color:#d2deeb;margin:12px 0 0}.officials{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.official{background:#ffffff12;border:1px solid #ffffff25;border-radius:12px;padding:12px 15px;min-width:220px}.official small{display:block;color:#b9c8d8;font-size:10px;letter-spacing:1px;margin-bottom:5px}.official strong{font-size:14px}
+main{max-width:1100px;margin:22px auto;padding:0 14px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 3px 12px #0f172a08;transition:.15s}
+.cat:hover,.cat.active{border-color:var(--blue);box-shadow:0 4px 16px #1d4ed81c}.cat b{display:block;color:var(--blue);font-size:25px}.cat span{color:var(--muted);font-size:12px}
+.panel{margin-top:18px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #0f172a08}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h3{margin:0;font-size:21px}.hint{color:var(--muted);font-size:12px;margin-top:5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tab{border:1px solid var(--line);background:#f8fafc;color:#334155;padding:9px 13px;border-radius:9px;font-weight:bold;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase;letter-spacing:.5px}td.num{text-align:center;font-variant-numeric:tabular-nums}.score{font-weight:bold;color:#0f766e}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#eaf1ff;color:#1d4ed8;font-size:11px;font-weight:bold}
+.notice{padding:14px;background:#fff8e6;border:1px solid #f4df9d;border-radius:10px;color:#76540b;font-size:13px;line-height:1.5}
+footer{max-width:1100px;margin:18px auto 35px;padding:0 14px;color:var(--muted);font-size:12px}.footbox{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;line-height:1.8}
+@media(max-width:760px){.category-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:13px}.official{min-width:0;flex:1 1 100%}}
+@media(max-width:380px){.category-grid{gap:8px}.cat{padding:12px}}
 </style>
 </head>
 <body>
-
-<h1>Anand Hospital Cup</h1>
-
-<div class="arbiter-info">
-  <p><strong>मुख्य आर्बिटर (Chief Arbiter):</strong> SNA आयुष कुमार शर्मा</p>
-  <p><strong>संपर्क (Contact):</strong> अपना मोबाइल नंबर यहाँ लिखें</p>
-</div>
-
-<!-- Open Category -->
-<div class="category-section">
-  <h2>Open Category</h2>
-  <h3>Player List</h3>
-  <table>
-    <thead>
-      <tr><th>No.</th><th>Name</th><th>Rating / ID</th></tr>
-    </thead>
-    <tbody>
-      <!-- Open प्लेयर्स यहाँ जोड़ें -->
-    </tbody>
-  </table>
-
-  <h3>Standings</h3>
-  <table>
-    <thead>
-      <tr><th>Rank</th><th>Name</th><th>Score</th><th>Tie-breaks</th></tr>
-    </thead>
-    <tbody>
-      <!-- Open स्टैंडिंग्स यहाँ जोड़ें -->
-    </tbody>
-  </table>
-</div>
-
-<!-- Under-15 Category -->
-<div class="category-section">
-  <h2>Under-15 Category</h2>
-  <h3>Player List</h3>
-  <table>
-    <thead>
-      <tr><th>No.</th><th>Name</th><th>Rating / ID</th></tr>
-    </thead>
-    <tbody>
-      <!-- Under-15 प्लेयर्स यहाँ जोड़ें -->
-    </tbody>
-  </table>
-
-  <h3>Pairings &amp; Results (Rounds 1–3)</h3>
-  <table>
-    <thead>
-      <tr><th>Round</th><th>Board</th><th>White</th><th>Result</th><th>Black</th></tr>
-    </thead>
-    <tbody>
-      <!-- Under-15 पेयरिंग्स यहाँ जोड़ें -->
-    </tbody>
-  </table>
-
-  <h3>Standings (After Round 2)</h3>
-  <table>
-    <thead>
-      <tr><th>Rank</th><th>Name</th><th>Score</th><th>Tie-breaks</th></tr>
-    </thead>
-    <tbody>
-      <!-- Under-15 स्टैंडिंग्स यहाँ जोड़ें -->
-    </tbody>
-  </table>
-</div>
-
-<!-- Under-12 Category -->
-<div class="category-section">
-  <h2>Under-12 Category</h2>
-  <h3>Player List &amp; Standings</h3>
-  <table>
-    <thead>
-      <tr><th>Rank / No.</th><th>Name</th><th>Score</th><th>Tie-breaks</th></tr>
-    </thead>
-    <tbody>
-      <!-- Under-12 डेटा यहाँ जोड़ें -->
-    </tbody>
-  </table>
-</div>
-
-<!-- Under-9 Category -->
-<div class="category-section">
-  <h2>Under-9 Category</h2>
-  <h3>Player List &amp; Standings</h3>
-  <table>
-    <thead>
-      <tr><th>Rank / No.</th><th>Name</th><th>Score</th><th>Tie-breaks</th></tr>
-    </thead>
-    <tbody>
-      <!-- Under-9 डेटा यहाँ जोड़ें -->
-    </tbody>
-  </table>
-</div>
-
+<header><div class="wrap">
+ <div class="topline"><span class="tag">OFFICIAL TOURNAMENT INFORMATION</span><span style="font-size:12px;color:#d5e1ed">CHESS • 2026</span></div>
+ <h1>AANAND HOSPITAL CUP</h1><h2>CHESS TOURNAMENT 2026</h2>
+ <p class="sub">Under-9 &nbsp;|&nbsp; Under-12 &nbsp;|&nbsp; Under-15 &nbsp;|&nbsp; Open</p>
+ <div class="officials">
+  <div class="official"><small>CHIEF ARBITER</small><strong>SNA Ayush Kumar Sharma</strong><br><small style="margin-top:6px">Phone: To be updated</small></div>
+  <div class="official"><small>TOURNAMENT SECRETARY</small><strong>MD Saif</strong><br><small style="margin-top:6px">Phone: To be updated</small></div>
+ </div>
+</div></header>
+<main>
+ <div class="category-grid" id="categories">
+  <button class="cat active" data-cat="U-9"><b>U-9</b><span>Under 9 Category</span></button>
+  <button class="cat" data-cat="U-12"><b>U-12</b><span>Under 12 Category</span></button>
+  <button class="cat" data-cat="U-15"><b>U-15</b><span>Under 15 Category</span></button>
+  <button class="cat" data-cat="OPEN"><b>OPEN</b><span>Open Category</span></button>
+ </div>
+ <section class="panel">
+  <div class="panel-head"><div><h3 id="catTitle">Under-9 Category</h3><div class="hint" id="catHint">Player list, round results and standings</div></div><span class="pill" id="playerCount">18 Players</span></div>
+  <div class="tabs" id="tabs">
+   <button class="tab active" data-view="players">Player List</button>
+   <button class="tab" data-view="r1">Round 1 Result</button>
+   <button class="tab" data-view="r2">Round 2 Pairings</button>
+   <button class="tab" data-view="standings">Standings</button>
+  </div>
+  <div id="content"></div>
+ </section>
+</main>
+<footer><div class="footbox"><b>AANAND HOSPITAL CUP 2026</b><br>Official tournament information page. Results and standings shown here are based on the screenshots supplied and can be updated as further rounds are completed.<br><b>Chief Arbiter:</b> SNA Ayush Kumar Sharma &nbsp; | &nbsp; <b>Secretary:</b> MD Saif</div></footer>
+<script>
+const data={
+"U-9":{
+players:["Aadhavan Singh","Aadvik Gaurav","Aagam Kumar Singh","Aarohi","Aavya Srivastav","Aryan Kumar","Ashish Sharma","Ishan Raj","Mayra","Parth Choubey","Prem Sagar Soni","Prerna Kumari","Samriddhi Singh","Subh Kumar","Sumit Sharma","Swarit Siway","Varsha Kumari","Vishnu Rushan"],
+r1:[["Aadhavan Singh","Parth Choubey","1-0"],["Prem Sagar Soni","Aadvik Gaurav","0-1"],["Aagam Kumar Singh","Prerna Kumari","- / +"],["Samriddhi Singh","Aarohi","½-½"],["Aavya Srivastav","Subh Kumar","0-1"],["Sumit Sharma","Aryan Kumar","1-0"],["Ashish Sharma","Swarit Siway","1-0"],["Varsha Kumari","Ishan Raj","1-0"],["Mayra","Vishnu Rushan","0-1"]],
+r2:[["Subh Kumar","Aadhavan Singh","Pending"],["Aadvik Gaurav","Sumit Sharma","Pending"],["Vishnu Rushan","Ashish Sharma","Pending"],["Prerna Kumari","Varsha Kumari","Pending"],["Aarohi","Aagam Kumar Singh","Pending"],["Aryan Kumar","Samriddhi Singh","Pending"],["Parth Choubey","Aavya Srivastav","Pending"],["Ishan Raj","Prem Sagar Soni","Pending"],["Swarit Siway","Mayra","Pending"]],
+standings:[["1","Prerna Kumari","1"],["2","Aadhavan Singh","1"],["2","Aadvik Gaurav","1"],["2","Ashish Sharma","1"],["2","Subh Kumar","1"],["2","Sumit Sharma","1"],["2","Vishnu Rushan","1"],["8","Varsha Kumari","1"],["9","Aarohi","0.5"],["10","Samriddhi Singh","0.5"],["11","Aryan Kumar","0.5"],["12","Aagam Kumar Singh","0"],["12","Aavya Srivastav","0"],["12","Ishan Raj","0"],["12","Mayra","0"],["12","Parth Choubey","0"],["12","Prem Sagar Soni","0"],["12","Swarit Siway","0"]]
+},
+"U-12":{
+players:["Devashish Tiwari","Saransh Sinha","Prem Prakash","Arush Kushwaha","Aastha Anand","Abdul Rahman","Abhik Tiwari","Abhinav Kumar","Adarsh Kumar Lal","Aditya Kushwaha","Aditya Rai","Akshat Rastogi","Al Tamash Sultan","Amartya Raj","Anidhy Singh","Ankush Singh","Anmol Raj","Arnav Sagar","Arpit Mehta","Arpit Pathak","Ayansh Vritant Singh","Devansh Singh","Kartik Vashu","Kinjal Mehta","Araw Kumar","Ojas Agaral","Ojaswi Agarwal","Pari Kumari","Pratik Soni","Pritam Ranjan Kumar","Pulkit Jain","Raunit Raj","Ridhiman Jain","Rudra Singh","Sanvi Singh","Satyam Raj","Shivansh Singh","Shrensh Agarwal","Shreyansh Singh","Sidhant Kumar","Sunidhi Kumari","Surya Shivay","Vallabh","Vivan Raj","Wafa","Yash Raj Rai"],
+r1:[],r2:[],standings:[]
+},
+"U-15":{players:[],r1:[],r2:[],standings:[]},
+"OPEN":{
+players:["Ritik Kumar","Abhay Kumar","Aman Kumar","Ankit Singh","Asgar Hussain","Atul Raj Pandey","Gaurav Kumar","Jeet Kumar","Mannu Kumar","Mayur Kumar","Nishant Ranjan Singh","Rajeev Kumar Tiwari","Ranjay Singh","Raushan Raj","Shruti Prakash"],
+r1:[["Ritik Kumar","Jeet Kumar","1-0"],["Mannu Kumar","Abhay Kumar","0-1"],["Aman Kumar","Mayur Kumar","1-0"],["Nishant Ranjan Singh","Ankit Singh","1-0"],["Asgar Hussain","Rajeev Kumar Tiwari","Pending"],["Ranjay Singh","Atul Raj Pandey","Pending"],["Gaurav Kumar","Raushan Raj","Pending"],["Shruti Prakash","BYE","1-0"]],
+r2:[],standings:[]
+}
+};
+let category="U-9",view="players";
+const content=document.getElementById("content");
+function table(headers,rows){if(!rows.length)return '<div class="notice">इस कैटेगरी का डेटा अभी उपलब्ध नहीं है। राउंड/स्टैंडिंग की जानकारी मिलने पर यहाँ जोड़ी जाएगी।</div>';return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(i===0?'num':'')+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function render(){
+ const d=data[category];document.getElementById("catTitle").textContent=category==="OPEN"?"Open Category":category.replace("-","-")+" Category";
+ document.getElementById("playerCount").textContent=d.players.length?d.players.length+" Players":"Data pending";
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat===category));
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ if(view==="players")content.innerHTML=table(["No.","Player Name"],d.players.map((n,i)=>[i+1,n]));
+ if(view==="r1")content.innerHTML=table(["Board","White","Black","Result"],d.r1.map((r,i)=>[i+1,r[0],r[1],r[2]]));
+ if(view==="r2")content.innerHTML=table(["Board","White","Black","Result"],d.r2.map((r,i)=>[i+1,r[0],r[1],r[2]]));
+ if(view==="standings")content.innerHTML=table(["Rank","Player Name","Points"],d.standings);
+ if(category==="U-15")content.innerHTML='<div class="notice">Under-15 player list and round data have not yet been supplied.</div>';
+ if(category==="U-12"&&view!=="players")content.innerHTML='<div class="notice">U-12 round results and standings have not yet been supplied.</div>';
+ if(category==="OPEN"&&view==="r2")content.innerHTML='<div class="notice">Open category Round 2 pairings have not yet been supplied.</div>';
+ if(category==="OPEN"&&view==="standings")content.innerHTML='<div class="notice">Open category standings will appear here when the standings sheet is supplied.</div>';
+}
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;view="players";render()}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;render()}));
+render();
+</script>
 </body>
 </html>
