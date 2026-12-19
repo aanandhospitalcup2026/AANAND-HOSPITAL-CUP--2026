@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aanand Hospital Cup 2026 - Round 1 Pairings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f2f5fa;
+      color: #17253b;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    header {
+      background: #17253b;
+      color: #ffffff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      font-size: 15px;
+      opacity: 0.88;
+    }
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px 40px;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    #search {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #17253b;
+    }
+    #search:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tabs button {
+      padding: 8px 16px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #17253b;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tabs button:hover {
+      background: #e2e8f0;
+    }
+    .tabs button.active {
+      background: #17253b;
+      color: #ffffff;
+      border-color: #17253b;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .card-header {
+      background: #e8eef7;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 17px;
+      color: #17253b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d5dfed;
+    }
+    .badge {
+      background: #17253b;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 14px;
+    }
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:nth-child(even) {
+      background: #fafcff;
+    }
+    .board-col {
+      width: 60px;
+      font-weight: 700;
+      color: #334155;
+      text-align: center;
+    }
+    .rtg {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+    .result-col {
+      width: 90px;
+      text-align: center;
+      font-weight: 600;
+      color: #0f766e;
+    }
+    .bye {
+      font-style: italic;
+      color: #64748b;
+    }
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      background: #ffffff;
+      border-radius: 10px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aanand Hospital Cup 2026</h1>
+    <p>Round 1 Pairings &mdash; U-9, U-12, U-15 &amp; Open</p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search player name or board number...">
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div id="pairings-container"></div>
+  </main>
+
+  <script>
+    const pairings = [
+      // Under-9
+      { category: "Under-9", board: 1, white: "AADHAVAN SINGH", whiteRtg: null, black: "MAYRA", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 2, white: "PARTH CHOUBEY", whiteRtg: null, black: "AADVIK GAURAV", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 3, white: "AAGAM KUMAR SINGH", whiteRtg: null, black: "PREM SAGAR SONI", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 4, white: "PRERNA KUMARI", whiteRtg: null, black: "AAROHI", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 5, white: "AAVYA SRIVASTAV", whiteRtg: null, black: "SAMRIDDHI SINGH", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 6, white: "SUBH KUMAR", whiteRtg: null, black: "ARYAN KUMAR", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 7, white: "ASHISH SHARMA", whiteRtg: null, black: "SUMIT SHARMA", blackRtg: null, result: "-" },
+      { category: "Under-9", board: 8, white: "VARSHA KUMARI", whiteRtg: null, black: "ISHAN RAJ", blackRtg: null, result: "-" },
+
+      // Under-12
+      { category: "Under-12", board: 1, white: "DEVASHISH TIWARI", whiteRtg: 1472, black: "KARTIK VASHU", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 2, white: "KINJAL MEHTA", whiteRtg: null, black: "SARANSH SINHA", blackRtg: 1453, result: "-" },
+      { category: "Under-12", board: 3, white: "PREM PRAKASH", whiteRtg: 1432, black: "MOHAMMAD HASIR", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 4, white: "OJAS AGARAL", whiteRtg: null, black: "ARUSH KUSHWAHA", blackRtg: 1417, result: "-" },
+      { category: "Under-12", board: 5, white: "AASTHA ANAND", whiteRtg: null, black: "OJASWI AGARWAL", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 6, white: "PARI KUMARI", whiteRtg: null, black: "ABDUL RAHMAN", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 7, white: "ABHIK TIWARI", whiteRtg: null, black: "PRATIK SONI", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 8, white: "PRITAM RANJAN KUMAR", whiteRtg: null, black: "ABHINAV KUMAR", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 9, white: "ADARSH KUMAR LAL", whiteRtg: null, black: "PULKIT JAIN", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 10, white: "RAUNIT RAJ", whiteRtg: null, black: "ADITYA KUSHWAHA", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 11, white: "ADITYA RAI", whiteRtg: null, black: "RIDHIMAN JAIN", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 12, white: "RUDRA SINGH", whiteRtg: null, black: "AKSHAT RASTOGI", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 13, white: "ALTAMASH SULTAN", whiteRtg: null, black: "SANVI SINGH", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 14, white: "SATYAM RAJ", whiteRtg: null, black: "AMARTYA RAJ", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 15, white: "ANIDHY SINGH", whiteRtg: null, black: "SHIVANSH SINGH", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 16, white: "SHRENSH AGARWAL", whiteRtg: null, black: "ANKUSH SINGH", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 17, white: "ANMOL RAJ", whiteRtg: null, black: "SHREYANSH SINGH", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 18, white: "SIDHANT KUMAR", whiteRtg: null, black: "ARNAV SAGAR", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 19, white: "ARPIT MEHTA", whiteRtg: null, black: "SURYA SHIVAY", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 20, white: "VALLABH", whiteRtg: null, black: "ARPIT PATHAK", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 21, white: "AYANSH VRITANT SINGH", whiteRtg: null, black: "VIVAN RAJ", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 22, white: "WAFA", whiteRtg: null, black: "DEVANSH SINGH", blackRtg: null, result: "-" },
+      { category: "Under-12", board: 23, white: "YASH RAJ RAI", whiteRtg: null, black: "BYE", blackRtg: null, result: "1 : 0" },
+
+      // Under-15
+      { category: "Under-15", board: 1, white: "ADITYA RAJ", whiteRtg: null, black: "PRATEEK OJHA", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 2, white: "RAJ KUMAR SINGH", whiteRtg: null, black: "ANANYA SINGH", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 3, white: "ANKIT KUMAR SHARMA", whiteRtg: null, black: "RAONAK SINGH", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 4, white: "SAKSHI RAJ", whiteRtg: null, black: "ANKUSH KUMAR SINGH", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 5, white: "ANSHU KUMARI", whiteRtg: null, black: "SHIVAM KUMAR", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 6, white: "SHIVANSH KUMAR", whiteRtg: null, black: "ARYAN", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 7, white: "ARYAN KUMAR THAKUR", whiteRtg: null, black: "SHREYANSH", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 8, white: "SHREYANSH CHALO", whiteRtg: null, black: "AYANSH KUMAR SINGH", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 9, white: "FARHAN AHMAD", whiteRtg: null, black: "SUVAJAN SHARMA", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 10, white: "SWAYAM SHARMA", whiteRtg: null, black: "HARIOM SHUKLA", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 11, white: "ISHAN PATEL", whiteRtg: null, black: "TANMAY KUMAR OJHA", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 12, white: "VANU MADHAV", whiteRtg: null, black: "ISHITA RAJ", blackRtg: null, result: "-" },
+      { category: "Under-15", board: 13, white: "KISLAY SIDHESH", whiteRtg: null, black: "VEDANT KUMAR SONI", blackRtg: null, result: "-" },
+
+      // Open
+      { category: "Open", board: 1, white: "RITIK KUMAR", whiteRtg: 1618, black: "JEET KUMAR", blackRtg: null, result: "-" },
+      { category: "Open", board: 2, white: "MANNU KUMAR", whiteRtg: null, black: "ABHAY KUMAR", blackRtg: 1466, result: "-" },
+      { category: "Open", board: 3, white: "AMAN KUMAR", whiteRtg: 1435, black: "MAYUR KUMAR", blackRtg: null, result: "-" },
+      { category: "Open", board: 4, white: "NISHANT RANJAN SINGH", whiteRtg: null, black: "ANKIT SINGH", blackRtg: null, result: "-" },
+      { category: "Open", board: 5, white: "ASGAR HUSSAIN", whiteRtg: null, black: "RAJEEV KUMAR TIWARI", blackRtg: null, result: "-" },
+      { category: "Open", board: 6, white: "RANJAY SINGH", whiteRtg: null, black: "ATUL RAJ PANDEY", blackRtg: null, result: "-" },
+      { category: "Open", board: 7, white: "GAURAV KUMAR", whiteRtg: null, black: "RAUSHAN RAJ", blackRtg: null, result: "-" },
+      { category: "Open", board: 8, white: "SHRUTI PRAKASH", whiteRtg: null, black: "BYE", blackRtg: null, result: "1 : 0" }
+    ];
+
+    const categories = ["All", "Under-9", "Under-12", "Under-15", "Open"];
+    let activeCategory = "All";
+
+    const tabsEl = document.getElementById("tabs");
+    const searchEl = document.getElementById("search");
+    const containerEl = document.getElementById("pairings-container");
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = cat;
+        if (cat === activeCategory) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderTabs();
+          renderPairings();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function formatPlayer(name, rtg) {
+      if (name === "BYE") return `<span class="bye">BYE</span>`;
+      const rtgHtml = rtg ? `<span class="rtg">(${rtg})</span>` : "";
+      return `${name}${rtgHtml}`;
+    }
+
+    function renderPairings() {
+      const term = searchEl.value.trim().toLowerCase();
+      const filtered = pairings.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        if (!matchCat) return false;
+        if (!term) return true;
+        return (
+          p.white.toLowerCase().includes(term) ||
+          p.black.toLowerCase().includes(term) ||
+          String(p.board) === term
+        );
+      });
+
+      if (filtered.length === 0) {
+        containerEl.innerHTML = `<div class="empty">No pairings found matching your search.</div>`;
+        return;
+      }
+
+      const catsToShow = activeCategory === "All"
+        ? categories.slice(1)
+        : [activeCategory];
+
+      let html = "";
+      catsToShow.forEach(cat => {
+        const rows = filtered.filter(p => p.category === cat);
+        if (rows.length === 0) return;
+
+        html += `
+          <section class="card">
+            <div class="card-header">
+              <span>${cat} Category</span>
+              <span class="badge">${rows.length} Boards</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="board-col">Bo.</th>
+                    <th>White</th>
+                    <th class="result-col">Result</th>
+                    <th>Black</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => `
+                    <tr>
+                      <td class="board-col">${r.board}</td>
+                      <td>${formatPlayer(r.white, r.whiteRtg)}</td>
+                      <td class="result-col">${r.result}</td>
+                      <td>${formatPlayer(r.black, r.blackRtg)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      });
+
+      containerEl.innerHTML = html;
+    }
+
+    searchEl.addEventListener("input", renderPairings);
+    renderTabs();
+    renderPairings();
+  </script>
+</body>
+</html>
