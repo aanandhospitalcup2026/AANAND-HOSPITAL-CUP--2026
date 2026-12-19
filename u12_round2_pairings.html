@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aanand Hospital Cup 2026 – U-12 Round 2 Pairings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f2f5fa;
+      color: #17253b;
+      line-height: 1.5;
+    }
+    header {
+      background: #17253b;
+      color: #ffffff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+    header p {
+      font-size: 15px;
+      opacity: 0.88;
+    }
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px 40px;
+    }
+    .controls {
+      margin-bottom: 18px;
+    }
+    .controls input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #17253b;
+    }
+    .controls input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .table-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+    thead {
+      background: #e2e8f0;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+    th {
+      font-weight: 700;
+      color: #1e293b;
+    }
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+    .board {
+      font-weight: 700;
+      color: #2563eb;
+      text-align: center;
+      width: 64px;
+    }
+    .rating {
+      color: #475569;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+    .pts {
+      font-weight: 600;
+      color: #0f172a;
+      text-align: center;
+      width: 64px;
+    }
+    .vs {
+      text-align: center;
+      font-weight: 700;
+      color: #64748b;
+      width: 44px;
+    }
+    .count {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aanand Hospital Cup 2026</h1>
+    <p>Under-12 Category – Round 2 Pairings</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search player name or board number..." />
+    </div>
+    <div class="count" id="resultCount">Showing 23 of 23 boards</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:center;">Bo.</th>
+            <th>White</th>
+            <th style="text-align:center;">Pts</th>
+            <th style="text-align:center;">vs</th>
+            <th style="text-align:center;">Pts</th>
+            <th>Black</th>
+          </tr>
+        </thead>
+        <tbody id="pairingsBody"></tbody>
+      </table>
+    </div>
+    <footer>Aanand Hospital Cup • 2026</footer>
+  </div>
+
+  <script>
+    const pairings = [
+      { board: 1, white: "ARPIT MEHTA", wRating: "", wPts: "1", black: "DEVASHISH TIWARI", bRating: "1472", bPts: "1" },
+      { board: 2, white: "SARANSH SINHA", wRating: "1453", wPts: "1", black: "PARI KUMARI", bRating: "", bPts: "1" },
+      { board: 3, white: "PRITAM RANJAN KUMAR", wRating: "", wPts: "1", black: "PREM PRAKASH", bRating: "1432", bPts: "1" },
+      { board: 4, white: "ARUSH KUSHWAHA", wRating: "1417", wPts: "1", black: "RUDRA SINGH", bRating: "", bPts: "1" },
+      { board: 5, white: "SATYAM RAJ", wRating: "", wPts: "1", black: "AASTHA ANAND", bRating: "", bPts: "1" },
+      { board: 6, white: "SHRENSH AGARWAL", wRating: "", wPts: "1", black: "ABHIK TIWARI", bRating: "", bPts: "1" },
+      { board: 7, white: "SHREYANSH SINGH", wRating: "", wPts: "1", black: "ADARSH KUMAR LAL", bRating: "", bPts: "1" },
+      { board: 8, white: "ADITYA KUSHWAHA", wRating: "", wPts: "1", black: "VALLABH", bRating: "", bPts: "1" },
+      { board: 9, white: "VIVAN RAJ", wRating: "", wPts: "1", black: "ALTAMASH SULTAN", bRating: "", bPts: "1" },
+      { board: 10, white: "YASH RAJ RAI", wRating: "", wPts: "1", black: "ANIDHY SINGH", bRating: "", bPts: "1" },
+      { board: 11, white: "ARNAV SAGAR", wRating: "", wPts: ".5", black: "WAFA", bRating: "", bPts: "1" },
+      { board: 12, white: "RIDHIMAN JAIN", wRating: "", wPts: ".5", black: "SIDHANT KUMAR", bRating: "", bPts: ".5" },
+      { board: 13, white: "ABDUL RAHMAN", wRating: "", wPts: "0", black: "ADITYA RAI", bRating: "", bPts: ".5" },
+      { board: 14, white: "ABHINAV KUMAR", wRating: "", wPts: "0", black: "ARAW KUMAR", bRating: "", bPts: "0" },
+      { board: 15, white: "AKSHAT RASTOGI", wRating: "", wPts: "0", black: "OJAS AGARAL", bRating: "", bPts: "0" },
+      { board: 16, white: "AMARTYA RAJ", wRating: "", wPts: "0", black: "OJASWI AGARWAL", bRating: "", bPts: "0" },
+      { board: 17, white: "PRATIK SONI", wRating: "", wPts: "0", black: "ANKUSH SINGH", bRating: "", bPts: "0" },
+      { board: 18, white: "PULKIT JAIN", wRating: "", wPts: "0", black: "ANMOL RAJ", bRating: "", bPts: "0" },
+      { board: 19, white: "ARPIT PATHAK", wRating: "", wPts: "0", black: "RAUNIT RAJ", bRating: "", bPts: "0" },
+      { board: 20, white: "SANVI SINGH", wRating: "", wPts: "0", black: "AYANSH VRITANT SINGH", bRating: "", bPts: "0" },
+      { board: 21, white: "DEVANSH SINGH", wRating: "", wPts: "0", black: "SUNIDHI KUMARI", bRating: "", bPts: "0" },
+      { board: 22, white: "KARTIK VASHU", wRating: "", wPts: "0", black: "SURYA SHIVAY", bRating: "", bPts: "0" },
+      { board: 23, white: "SHIVANSH SINGH", wRating: "", wPts: "0", black: "KINJAL MEHTA", bRating: "", bPts: "0" }
+    ];
+
+    const tbody = document.getElementById("pairingsBody");
+    const searchInput = document.getElementById("searchInput");
+    const resultCount = document.getElementById("resultCount");
+
+    function render(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = pairings.filter(p =>
+        p.white.toLowerCase().includes(q) ||
+        p.black.toLowerCase().includes(q) ||
+        String(p.board) === q
+      );
+      tbody.innerHTML = filtered.map(p => `
+        <tr>
+          <td class="board">${p.board}</td>
+          <td>${p.white}${p.wRating ? `<span class="rating">(${p.wRating})</span>` : ""}</td>
+          <td class="pts">${p.wPts}</td>
+          <td class="vs">:</td>
+          <td class="pts">${p.bPts}</td>
+          <td>${p.black}${p.bRating ? `<span class="rating">(${p.bRating})</span>` : ""}</td>
+        </tr>
+      `).join("");
+      resultCount.textContent = `Showing ${filtered.length} of ${pairings.length} boards`;
+    }
+
+    searchInput.addEventListener("input", e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
